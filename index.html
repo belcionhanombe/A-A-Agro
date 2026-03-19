@@ -1,0 +1,328 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>A&A AGRO — Consultoria e Serviços, Lda</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,600;0,700;1,300;1,600&family=Syne:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+*, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+:root {
+  --g1: #1b6b00; --g2: #3a9e12; --g3: #5dc21e; --g4: #a8e07a; --g5: #dff5cc;
+  --ink: #0e1a08; --ink2: #2c3d24; --muted: #7a8f6e;
+  --cream: #f4f9ef; --white: #ffffff; --border: rgba(58,158,18,.18);
+}
+body { font-family:'Syne',sans-serif; background:var(--white); color:var(--ink); overflow-x:hidden; cursor:none; }
+
+/* CURSOR */
+#cur { position:fixed; width:8px; height:8px; background:var(--g2); border-radius:50%; pointer-events:none; z-index:9999; transform:translate(-50%,-50%); transition:width .2s,height .2s,background .2s; }
+#cur.big { width:48px; height:48px; background:rgba(58,158,18,.12); border:1.5px solid var(--g2); }
+#curing { position:fixed; width:32px; height:32px; border:1px solid var(--g3); border-radius:50%; pointer-events:none; z-index:9998; transform:translate(-50%,-50%); transition:all .3s cubic-bezier(.23,1,.32,1); }
+
+/* NAV */
+nav { position:fixed; top:0; left:0; right:0; z-index:200; display:flex; align-items:center; justify-content:space-between; padding:0 56px; height:72px; background:rgba(255,255,255,.93); backdrop-filter:blur(12px); border-bottom:1px solid var(--border); }
+.nav-brand { text-decoration:none; }
+.nav-brand-text { font-family:'Cormorant Garamond',serif; font-size:1.35rem; font-weight:700; color:var(--ink); letter-spacing:-.01em; line-height:1; }
+.nav-brand-text span { color:var(--g2); }
+.nav-brand-sub { font-size:.58rem; font-weight:600; letter-spacing:.1em; text-transform:uppercase; color:var(--muted); margin-top:2px; }
+nav ul { display:flex; gap:36px; list-style:none; }
+nav ul a { font-size:.75rem; font-weight:700; letter-spacing:.08em; text-transform:uppercase; color:var(--ink2); text-decoration:none; transition:color .2s; }
+nav ul a:hover { color:var(--g2); }
+.nav-btn { background:var(--g1)!important; color:var(--white)!important; padding:10px 22px; border-radius:4px; }
+.nav-btn:hover { background:var(--g2)!important; }
+
+/* HERO */
+#hero { min-height:100vh; display:grid; grid-template-columns:1fr 1fr; padding-top:72px; overflow:hidden; }
+.hero-left { background:var(--cream); padding:88px 60px 88px 56px; display:flex; flex-direction:column; justify-content:center; position:relative; overflow:hidden; }
+.hero-left::after { content:''; position:absolute; bottom:-100px; right:-100px; width:400px; height:400px; border-radius:50%; background:radial-gradient(circle,rgba(93,194,30,.1) 0%,transparent 70%); pointer-events:none; }
+.hero-eyebrow { display:flex; align-items:center; gap:10px; font-size:.68rem; font-weight:700; letter-spacing:.18em; text-transform:uppercase; color:var(--g2); margin-bottom:32px; opacity:0; animation:up .7s .2s forwards; }
+.hero-eyebrow span { display:inline-block; width:26px; height:1.5px; background:var(--g2); }
+.hero-h1 { font-family:'Cormorant Garamond',serif; font-size:clamp(3.4rem,5.2vw,5.8rem); font-weight:300; line-height:1.0; letter-spacing:-.02em; margin-bottom:32px; opacity:0; animation:up .8s .35s forwards; }
+.hero-h1 em { font-style:italic; color:var(--g1); font-weight:600; }
+.hero-h1 strong { font-weight:700; display:block; font-style:normal; }
+.hero-desc { font-family:'Cormorant Garamond',serif; font-size:1.2rem; font-weight:300; line-height:1.8; color:var(--ink2); max-width:400px; margin-bottom:48px; opacity:0; animation:up .8s .5s forwards; }
+.hero-ctas { display:flex; gap:14px; flex-wrap:wrap; opacity:0; animation:up .8s .65s forwards; }
+.cta-main { background:var(--g1); color:var(--white); padding:14px 34px; border-radius:4px; font-size:.8rem; font-weight:700; letter-spacing:.06em; text-transform:uppercase; text-decoration:none; transition:background .25s,transform .2s; display:inline-block; }
+.cta-main:hover { background:var(--g2); transform:translateY(-2px); }
+.cta-sec { color:var(--g1); padding:14px 26px; border:1.5px solid var(--g2); border-radius:4px; font-size:.8rem; font-weight:700; letter-spacing:.06em; text-transform:uppercase; text-decoration:none; transition:all .25s; display:inline-block; }
+.cta-sec:hover { background:var(--g5); transform:translateY(-2px); }
+
+.hero-right { background:var(--g1); position:relative; overflow:hidden; display:flex; flex-direction:column; justify-content:flex-end; padding:56px; }
+.lf-bg { position:absolute; inset:0; overflow:hidden; pointer-events:none; }
+.lf { position:absolute; opacity:.07; animation:lfDrift var(--ld,20s) var(--ldl,0s) infinite ease-in-out; }
+@keyframes lfDrift { 0%,100%{transform:translate(0,0) rotate(var(--lr,0deg));} 50%{transform:translate(var(--lx,20px),var(--ly,-30px)) rotate(calc(var(--lr,0deg)+12deg));} }
+
+.hero-feat { position:relative; z-index:2; opacity:0; animation:up .9s .8s forwards; }
+.hero-feat-title { font-family:'Cormorant Garamond',serif; font-size:2.8rem; font-weight:300; font-style:italic; color:rgba(255,255,255,.5); line-height:1.1; margin-bottom:20px; }
+.hero-feat-title strong { display:block; font-style:normal; font-weight:700; color:var(--white); font-size:3.2rem; }
+.chips { display:flex; flex-wrap:wrap; gap:9px; margin-bottom:44px; }
+.chip { border:1px solid rgba(255,255,255,.22); color:rgba(255,255,255,.8); padding:7px 15px; border-radius:100px; font-size:.7rem; font-weight:600; letter-spacing:.05em; text-transform:uppercase; }
+.hero-contacts { display:flex; gap:28px; padding-top:28px; border-top:1px solid rgba(255,255,255,.12); flex-wrap:wrap; }
+.hc { color:rgba(255,255,255,.6); font-size:.76rem; }
+.hc strong { display:block; color:var(--white); font-size:.92rem; margin-bottom:2px; }
+
+/* MARQUEE */
+.marq-wrap { background:var(--g2); overflow:hidden; padding:13px 0; border-top:1px solid var(--g1); border-bottom:1px solid var(--g1); }
+.marq-track { display:flex; animation:marq 20s linear infinite; white-space:nowrap; }
+@keyframes marq { from{transform:translateX(0)} to{transform:translateX(-50%)} }
+.marq-item { display:inline-flex; align-items:center; gap:18px; padding:0 38px; font-size:.7rem; font-weight:700; letter-spacing:.14em; text-transform:uppercase; color:rgba(255,255,255,.9); }
+.marq-item::after { content:'✦'; color:rgba(255,255,255,.35); }
+
+/* SECTIONS */
+.s-tag { font-size:.66rem; font-weight:700; letter-spacing:.18em; text-transform:uppercase; color:var(--g2); display:flex; align-items:center; gap:10px; margin-bottom:16px; }
+.s-tag::before { content:''; width:22px; height:1.5px; background:var(--g2); }
+.s-h2 { font-family:'Cormorant Garamond',serif; font-size:clamp(2.4rem,3.8vw,3.8rem); font-weight:600; line-height:1.05; letter-spacing:-.02em; color:var(--ink); }
+.s-h2 em { font-style:italic; color:var(--g1); }
+
+/* SOBRE */
+#sobre { padding:130px 56px; display:grid; grid-template-columns:1fr 1fr; gap:90px; align-items:start; }
+.sobre-left .s-h2 { margin-bottom:32px; }
+.sobre-p { font-family:'Cormorant Garamond',serif; font-size:1.18rem; line-height:1.85; color:var(--ink2); margin-bottom:22px; }
+.sobre-mission { margin-top:44px; padding:34px; background:var(--g1); border-radius:8px; color:var(--white); }
+.sm-label { font-size:.65rem; font-weight:700; letter-spacing:.15em; text-transform:uppercase; color:var(--g4); margin-bottom:12px; }
+.sm-text { font-family:'Cormorant Garamond',serif; font-size:1.25rem; font-weight:300; font-style:italic; line-height:1.65; }
+.sobre-right { padding-top:48px; }
+.valor { padding:28px 0; border-bottom:1px solid var(--border); display:grid; grid-template-columns:44px 1fr; gap:18px; align-items:start; }
+.vn { font-family:'Cormorant Garamond',serif; font-size:1.5rem; font-weight:700; color:var(--g3); line-height:1; }
+.vt { font-size:.88rem; font-weight:700; color:var(--ink); margin-bottom:7px; }
+.vd { font-size:.84rem; line-height:1.7; color:var(--muted); }
+
+/* SERVICOS */
+#servicos { background:var(--ink); padding:130px 56px; }
+#servicos .s-tag { color:var(--g3); }
+#servicos .s-tag::before { background:var(--g3); }
+#servicos .s-h2 { color:var(--white); margin-bottom:72px; }
+#servicos .s-h2 em { color:var(--g3); }
+.srv-grid { display:grid; grid-template-columns:repeat(3,1fr); gap:1px; background:rgba(255,255,255,.05); }
+.srv { background:var(--ink); padding:46px 34px 56px; position:relative; overflow:hidden; transition:background .3s; cursor:none; }
+.srv:hover { background:#0c1f07; }
+.srv-line { position:absolute; bottom:0; left:0; right:0; height:3px; background:linear-gradient(90deg,var(--g2),var(--g3)); transform:scaleX(0); transform-origin:left; transition:transform .4s; }
+.srv:hover .srv-line { transform:scaleX(1); }
+.srv-n { font-family:'Cormorant Garamond',serif; font-size:4.5rem; font-weight:700; color:rgba(255,255,255,.04); line-height:1; margin-bottom:14px; transition:color .3s; }
+.srv:hover .srv-n { color:rgba(93,194,30,.1); }
+.srv-icon { font-size:2rem; margin-bottom:18px; display:block; }
+.srv-title { font-size:.96rem; font-weight:700; color:var(--white); margin-bottom:12px; line-height:1.3; }
+.srv-desc { font-size:.83rem; line-height:1.75; color:rgba(255,255,255,.42); }
+.srv-arr { position:absolute; bottom:24px; right:24px; width:32px; height:32px; border:1px solid rgba(255,255,255,.1); border-radius:50%; display:flex; align-items:center; justify-content:center; color:rgba(255,255,255,.3); font-size:.82rem; transition:all .3s; }
+.srv:hover .srv-arr { border-color:var(--g3); color:var(--g3); transform:rotate(45deg); }
+
+/* PORQUE */
+#porque { padding:130px 56px; background:var(--cream); }
+.porque-inner { display:grid; grid-template-columns:5fr 7fr; gap:90px; align-items:start; margin-top:68px; }
+.big-a { font-family:'Cormorant Garamond',serif; font-size:14rem; font-weight:700; line-height:1; color:var(--g5); letter-spacing:-.05em; margin-bottom:-20px; user-select:none; }
+.porque-q { font-family:'Cormorant Garamond',serif; font-size:1.45rem; font-weight:300; font-style:italic; line-height:1.6; color:var(--ink2); margin-bottom:44px; }
+.pilares { display:grid; grid-template-columns:1fr 1fr; gap:2px; }
+.pilar { background:var(--white); padding:34px 26px; border:1px solid var(--border); transition:border-color .3s,background .3s; cursor:none; }
+.pilar:hover { border-color:var(--g3); background:rgba(93,194,30,.03); }
+.pilar-icon { font-size:1.7rem; margin-bottom:14px; display:block; }
+.pilar-title { font-size:.86rem; font-weight:700; color:var(--g1); margin-bottom:9px; }
+.pilar-text { font-size:.8rem; line-height:1.7; color:var(--muted); }
+
+/* CONTACTO */
+#contacto { padding:130px 56px; background:var(--g1); position:relative; overflow:hidden; }
+#contacto::after { content:''; position:absolute; width:700px; height:700px; border-radius:50%; background:radial-gradient(circle,rgba(93,194,30,.13) 0%,transparent 70%); right:-200px; bottom:-200px; pointer-events:none; }
+#contacto .s-tag { color:var(--g4); }
+#contacto .s-tag::before { background:var(--g4); }
+.c-h { font-family:'Cormorant Garamond',serif; font-size:clamp(3.2rem,5.5vw,5.5rem); font-weight:300; line-height:1; letter-spacing:-.03em; color:var(--white); margin-bottom:68px; }
+.c-h em { font-style:italic; color:var(--g4); font-weight:600; }
+.c-grid { display:grid; grid-template-columns:repeat(3,1fr); gap:2px; margin-bottom:60px; position:relative; z-index:2; }
+.c-card { background:rgba(255,255,255,.06); border:1px solid rgba(255,255,255,.1); padding:42px 32px; transition:background .3s,border-color .3s; text-decoration:none; color:inherit; display:block; cursor:none; }
+.c-card:hover { background:rgba(255,255,255,.12); border-color:rgba(255,255,255,.25); }
+.c-icon { font-size:2rem; margin-bottom:18px; display:block; }
+.c-label { font-size:.63rem; font-weight:700; letter-spacing:.18em; text-transform:uppercase; color:var(--g4); margin-bottom:8px; }
+.c-val { font-size:1rem; font-weight:600; color:var(--white); line-height:1.5; }
+.soc-row { display:flex; align-items:center; gap:14px; padding-top:44px; border-top:1px solid rgba(255,255,255,.12); position:relative; z-index:2; }
+.soc-lbl { font-size:.68rem; font-weight:700; letter-spacing:.12em; text-transform:uppercase; color:rgba(255,255,255,.38); margin-right:6px; }
+.soc-a { width:40px; height:40px; border:1px solid rgba(255,255,255,.18); border-radius:50%; display:flex; align-items:center; justify-content:center; color:rgba(255,255,255,.65); text-decoration:none; font-size:.82rem; font-weight:700; transition:all .25s; }
+.soc-a:hover { background:var(--g3); border-color:var(--g3); color:var(--white); transform:translateY(-3px); }
+
+/* FOOTER */
+footer { background:var(--ink); padding:26px 56px; display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:14px; }
+.f-b { font-family:'Cormorant Garamond',serif; font-size:1.05rem; font-weight:700; color:var(--white); }
+.f-b span { color:var(--g3); }
+.f-c { font-size:.7rem; color:rgba(255,255,255,.28); letter-spacing:.04em; }
+.f-h { font-size:.7rem; color:var(--g3); font-weight:700; letter-spacing:.06em; }
+
+/* ANIMATIONS */
+@keyframes up { from{opacity:0;transform:translateY(22px)} to{opacity:1;transform:translateY(0)} }
+.reveal { opacity:0; transform:translateY(26px); transition:opacity .6s ease,transform .6s ease; }
+.reveal.in { opacity:1; transform:translateY(0); }
+
+@media(max-width:900px){
+  nav{padding:0 18px;} nav ul{display:none;}
+  #hero{grid-template-columns:1fr;}
+  .hero-right{min-height:55vh;}
+  .hero-left,#sobre,#servicos,#porque,#contacto,footer{padding:60px 20px;}
+  #sobre{grid-template-columns:1fr;gap:40px;}
+  .srv-grid,.pilares,.c-grid,.porque-inner{grid-template-columns:1fr;gap:1px;}
+  .pilares{gap:2px;} .c-grid{gap:2px;}
+  .hero-contacts{flex-direction:column;gap:14px;}
+}
+</style>
+</head>
+<body>
+<div id="cur"></div>
+<div id="curing"></div>
+
+<!-- NAV -->
+<nav>
+  <a href="#" class="nav-brand">
+    <div class="nav-brand-text">A&amp;<span>A</span> AGRO</div>
+    <div class="nav-brand-sub">Consultoria e Serviços, Lda</div>
+  </a>
+  <ul>
+    <li><a href="#sobre">Sobre Nós</a></li>
+    <li><a href="#servicos">Serviços</a></li>
+    <li><a href="#porque">Por que Nós</a></li>
+    <li><a href="#contacto" class="nav-btn">Contacto</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<section id="hero">
+  <div class="hero-left">
+    <div class="hero-eyebrow"><span></span>Moçambique · Agro &amp; Consultoria</div>
+    <h1 class="hero-h1">Cultivamos<br><em>confiança</em><br><strong>no campo.</strong></h1>
+    <p class="hero-desc">Soluções técnicas e estratégicas para impulsionar a produtividade, a eficiência e o crescimento sustentável do sector agrícola.</p>
+    <div class="hero-ctas">
+      <a href="#servicos" class="cta-main">Os Nossos Serviços</a>
+      <a href="#contacto" class="cta-sec">Fale Connosco</a>
+    </div>
+  </div>
+  <div class="hero-right">
+    <div class="lf-bg">
+      <svg class="lf" style="width:380px;top:-60px;right:-80px;--lr:20deg;--lx:30px;--ly:-20px;--ld:18s;--ldl:0s" viewBox="0 0 200 200"><ellipse cx="100" cy="100" rx="80" ry="110" fill="white" transform="rotate(-30,100,100)"/></svg>
+      <svg class="lf" style="width:220px;top:200px;left:-40px;--lr:-15deg;--lx:-20px;--ly:30px;--ld:22s;--ldl:-5s" viewBox="0 0 200 200"><ellipse cx="100" cy="100" rx="60" ry="100" fill="white" transform="rotate(20,100,100)"/></svg>
+      <svg class="lf" style="width:300px;bottom:-80px;right:100px;--lr:40deg;--lx:10px;--ly:20px;--ld:26s;--ldl:-10s" viewBox="0 0 200 200"><ellipse cx="100" cy="100" rx="70" ry="120" fill="white" transform="rotate(10,100,100)"/></svg>
+    </div>
+    <div class="hero-feat">
+      <p class="hero-feat-title">Da terra<br><strong>à rentabilidade.</strong></p>
+      <div class="chips">
+        <div class="chip">Planeamento Agrícola</div>
+        <div class="chip">Estudos de Viabilidade</div>
+        <div class="chip">Extensão Rural</div>
+        <div class="chip">Gestão de Projectos</div>
+        <div class="chip">Capacitação</div>
+      </div>
+      <div class="hero-contacts">
+        <div class="hc"><strong>848 534 622</strong>Telefone 1</div>
+        <div class="hc"><strong>873 774 760</strong>Telefone 2</div>
+        <div class="hc"><strong>@agroconsultoria</strong>Redes Sociais</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- MARQUEE -->
+<div class="marq-wrap" aria-hidden="true">
+  <div class="marq-track">
+    <div class="marq-item">Planeamento Agrícola</div><div class="marq-item">Estudos de Viabilidade</div><div class="marq-item">Consultoria Técnica</div><div class="marq-item">Extensão Rural</div><div class="marq-item">Gestão de Projectos</div><div class="marq-item">Capacitação de Produtores</div><div class="marq-item">Sustentabilidade</div><div class="marq-item">Agronegócio</div>
+    <div class="marq-item">Planeamento Agrícola</div><div class="marq-item">Estudos de Viabilidade</div><div class="marq-item">Consultoria Técnica</div><div class="marq-item">Extensão Rural</div><div class="marq-item">Gestão de Projectos</div><div class="marq-item">Capacitação de Produtores</div><div class="marq-item">Sustentabilidade</div><div class="marq-item">Agronegócio</div>
+  </div>
+</div>
+
+<!-- SOBRE NÓS -->
+<section id="sobre">
+  <div class="sobre-left">
+    <div class="s-tag reveal">Sobre Nós</div>
+    <h2 class="s-h2 reveal">Especialistas em <em>agro</em> e consultoria</h2>
+    <p class="sobre-p reveal">Somos uma empresa dedicada a impulsionar o desenvolvimento sustentável do sector agrícola através de soluções técnicas, estratégicas e inovadoras. Actuamos com foco na melhoria da produtividade, optimização de recursos e fortalecimento da cadeia de valor do agronegócio.</p>
+    <p class="sobre-p reveal">Prestamos serviços de consultoria técnica, planeamento agrícola, gestão de projectos, capacitação de produtores e apoio na implementação de boas práticas agrícolas, sempre alinhados às exigências do mercado e às necessidades específicas de cada cliente.</p>
+    <div class="sobre-mission reveal">
+      <div class="sm-label">Nossa Missão</div>
+      <div class="sm-text">"Promover crescimento sustentável, eficiência operacional e rentabilidade no sector agro, contribuindo para a segurança alimentar, geração de renda e desenvolvimento económico local."</div>
+    </div>
+  </div>
+  <div class="sobre-right">
+    <div class="valor reveal" style="transition-delay:.1s"><div class="vn">01</div><div><div class="vt">Foco no Cliente</div><div class="vd">Cada solução é desenvolvida à medida, com acompanhamento próximo em todas as etapas do seu projecto.</div></div></div>
+    <div class="valor reveal" style="transition-delay:.2s"><div class="vn">02</div><div><div class="vt">Conhecimento Local</div><div class="vd">Profundo entendimento do contexto agrícola moçambicano — clima, solos, mercados e regulamentações.</div></div></div>
+    <div class="valor reveal" style="transition-delay:.3s"><div class="vn">03</div><div><div class="vt">Inovação Sustentável</div><div class="vd">Integração de tecnologias e práticas modernas que melhoram a produtividade sem comprometer os recursos naturais.</div></div></div>
+    <div class="valor reveal" style="transition-delay:.4s"><div class="vn">04</div><div><div class="vt">Parceria de Longo Prazo</div><div class="vd">Construímos relações duradouras, acompanhando o crescimento do seu negócio com compromisso e profissionalismo.</div></div></div>
+  </div>
+</section>
+
+<!-- SERVIÇOS -->
+<section id="servicos">
+  <div class="s-tag reveal">O Que Fazemos</div>
+  <h2 class="s-h2 reveal">Os Nossos <em>Serviços</em></h2>
+  <div class="srv-grid">
+    <div class="srv reveal"><div class="srv-n">01</div><span class="srv-icon">🗺️</span><div class="srv-title">Planeamento e Gestão Agrícola</div><p class="srv-desc">Estruturamos planos agrícolas completos, desde a escolha da cultura até à gestão operacional, maximizando eficiência e retorno.</p><div class="srv-arr">→</div><div class="srv-line"></div></div>
+    <div class="srv reveal" style="transition-delay:.1s"><div class="srv-n">02</div><span class="srv-icon">📊</span><div class="srv-title">Estudos de Viabilidade</div><p class="srv-desc">Análises técnicas e económicas rigorosas para fundamentar decisões de investimento e potenciar o sucesso dos seus projectos.</p><div class="srv-arr">→</div><div class="srv-line"></div></div>
+    <div class="srv reveal" style="transition-delay:.2s"><div class="srv-n">03</div><span class="srv-icon">🌾</span><div class="srv-title">Assistência Técnica e Extensão Rural</div><p class="srv-desc">Acompanhamento directo no campo e capacitação de produtores para implementação de boas práticas de forma sustentável.</p><div class="srv-arr">→</div><div class="srv-line"></div></div>
+    <div class="srv reveal" style="transition-delay:.3s"><div class="srv-n">04</div><span class="srv-icon">🔬</span><div class="srv-title">Consultoria Técnica Especializada</div><p class="srv-desc">Diagnósticos precisos e recomendações personalizadas baseadas em metodologias comprovadas e conhecimento local.</p><div class="srv-arr">→</div><div class="srv-line"></div></div>
+    <div class="srv reveal" style="transition-delay:.4s"><div class="srv-n">05</div><span class="srv-icon">📋</span><div class="srv-title">Gestão de Projectos Agrícolas</div><p class="srv-desc">Coordenação integral de projectos agro, da concepção à implementação, com foco em prazos, qualidade e orçamento.</p><div class="srv-arr">→</div><div class="srv-line"></div></div>
+    <div class="srv reveal" style="transition-delay:.5s"><div class="srv-n">06</div><span class="srv-icon">📈</span><div class="srv-title">Optimização da Cadeia de Valor</div><p class="srv-desc">Fortalecemos toda a cadeia do agronegócio — da produção ao mercado — identificando oportunidades de crescimento.</p><div class="srv-arr">→</div><div class="srv-line"></div></div>
+  </div>
+</section>
+
+<!-- PORQUE NÓS -->
+<section id="porque">
+  <div class="s-tag reveal">Por que Escolher-nos</div>
+  <h2 class="s-h2 reveal">O que nos <em>distingue</em></h2>
+  <div class="porque-inner">
+    <div class="reveal">
+      <div class="big-a">A²</div>
+      <p class="porque-q">"Actuamos onde outros não chegam — com rigor técnico, comprometimento total e visão estratégica para o futuro do agronegócio moçambicano."</p>
+      <a href="#contacto" class="cta-main">Iniciar Parceria →</a>
+    </div>
+    <div class="pilares reveal" style="transition-delay:.15s">
+      <div class="pilar"><span class="pilar-icon">🎯</span><div class="pilar-title">Abordagem Personalizada</div><p class="pilar-text">Soluções desenhadas especificamente para cada cliente, sem modelos genéricos ou respostas de prateleira.</p></div>
+      <div class="pilar"><span class="pilar-icon">🌍</span><div class="pilar-title">Conhecimento do Território</div><p class="pilar-text">Experiência directa no contexto agrícola de Moçambique — clima, solos, culturas e mercados locais.</p></div>
+      <div class="pilar"><span class="pilar-icon">⚡</span><div class="pilar-title">Inovação com Propósito</div><p class="pilar-text">Tecnologia e práticas modernas aplicadas com sensatez, sempre em equilíbrio com a sustentabilidade.</p></div>
+      <div class="pilar"><span class="pilar-icon">🤝</span><div class="pilar-title">Compromisso Duradouro</div><p class="pilar-text">Acompanhamos a implementação e os resultados lado a lado com o cliente, além do relatório final.</p></div>
+      <div class="pilar"><span class="pilar-icon">📐</span><div class="pilar-title">Rigor Técnico</div><p class="pilar-text">Equipa especializada e metodologias validadas, garantindo análises e recomendações sólidas e fiáveis.</p></div>
+      <div class="pilar"><span class="pilar-icon">🌱</span><div class="pilar-title">Visão de Longo Prazo</div><p class="pilar-text">Crescimento sustentável que garante rentabilidade hoje e preserva os recursos para as próximas gerações.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACTO -->
+<section id="contacto">
+  <div style="position:relative;z-index:2">
+    <div class="s-tag reveal">Vamos Trabalhar Juntos</div>
+    <h2 class="c-h reveal">Fale<br>Connosco<br><em>hoje.</em></h2>
+    <div class="c-grid">
+      <a href="tel:+258848534622" class="c-card reveal"><span class="c-icon">📞</span><div class="c-label">Telefone Principal</div><div class="c-val">848 534 622</div></a>
+      <a href="tel:+258873774760" class="c-card reveal" style="transition-delay:.1s"><span class="c-icon">📱</span><div class="c-label">Telefone Alternativo</div><div class="c-val">873 774 760</div></a>
+      <a href="mailto:aagroconsultoria@gmail.com" class="c-card reveal" style="transition-delay:.2s"><span class="c-icon">✉️</span><div class="c-label">Email</div><div class="c-val">aagroconsultoria<wbr>@gmail.com</div></a>
+    </div>
+    <div class="soc-row reveal">
+      <span class="soc-lbl">Siga-nos</span>
+      <a href="https://facebook.com/agroconsultoria" target="_blank" class="soc-a">f</a>
+      <a href="https://instagram.com/agroconsultoria" target="_blank" class="soc-a">ig</a>
+      <a href="https://twitter.com/agroconsultoria" target="_blank" class="soc-a">𝕏</a>
+      <a href="https://linkedin.com/company/agroconsultoria" target="_blank" class="soc-a">in</a>
+      <a href="https://youtube.com/@agroconsultoria" target="_blank" class="soc-a">▶</a>
+      <span style="font-size:.75rem;font-weight:700;color:rgba(255,255,255,.4);margin-left:10px">@agroconsultoria</span>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="f-b">A&amp;<span>A</span> AGRO <span style="font-family:'Syne';font-size:.72rem;color:rgba(255,255,255,.28);font-weight:400"> — Consultoria e Serviços, Lda</span></div>
+  <div class="f-c">© 2025 A&amp;A AGRO. Todos os direitos reservados.</div>
+  <div class="f-h">@agroconsultoria</div>
+</footer>
+
+<script>
+// Cursor
+const cur=document.getElementById('cur'), ring=document.getElementById('curing');
+let mx=0,my=0,rx=0,ry=0;
+document.addEventListener('mousemove',e=>{ mx=e.clientX; my=e.clientY; cur.style.left=mx+'px'; cur.style.top=my+'px'; });
+(function a(){rx+=(mx-rx)*.1; ry+=(my-ry)*.1; ring.style.left=rx+'px'; ring.style.top=ry+'px'; requestAnimationFrame(a);})();
+document.querySelectorAll('a,button,.srv,.pilar,.c-card').forEach(el=>{
+  el.addEventListener('mouseenter',()=>cur.classList.add('big'));
+  el.addEventListener('mouseleave',()=>cur.classList.remove('big'));
+});
+
+// Scroll reveal
+const io=new IntersectionObserver(entries=>{
+  entries.forEach((e,i)=>{ if(e.isIntersecting){ setTimeout(()=>e.target.classList.add('in'),i*55); io.unobserve(e.target); }});
+},{threshold:.12});
+document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
+</script>
+</body>
+</html>
